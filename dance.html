@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dance | Beyond Academia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+    --bg: #351b2b;
+    --bg-light: #51283f;
+    --mauve: #d18ba9;
+    --lavender: #edc0d5;
+    --pink: #ffafd0;
+    --text: #fff0f6;
+    --muted: #dfbdcd;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(225, 105, 157, 0.38), transparent 42%),
+        radial-gradient(ellipse at 85% 65%, rgba(185, 75, 130, 0.32), transparent 45%),
+        linear-gradient(135deg, #351b2b, #54263f, #3d1d32);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    }
+
+    /* Subtle stars */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.4;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, white 50%, transparent),
+        radial-gradient(1px 1px at 30% 80%, white 50%, transparent),
+        radial-gradient(2px 2px at 70% 25%, white 50%, transparent),
+        radial-gradient(1px 1px at 85% 75%, white 50%, transparent),
+        radial-gradient(1px 1px at 50% 50%, white 50%, transparent),
+        radial-gradient(2px 2px at 92% 12%, white 50%, transparent),
+        radial-gradient(1px 1px at 20% 60%, white 50%, transparent);
+      background-size: 350px 350px;
+      z-index: -1;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    .back-link {
+      display: inline-block;
+      margin-top: 35px;
+      color: var(--lavender);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: white;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 85px 20px 55px;
+    }
+
+    .eyebrow {
+      color: var(--pink);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(45px, 8vw, 76px);
+      font-weight: 500;
+      letter-spacing: -2px;
+      background: linear-gradient(120deg, #f5e7f9, #d5bce8, #e6a5d8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Section headings */
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Photo collage */
+    .photo-section {
+      padding: 10px 0 85px;
+    }
+
+    .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    }
+
+    .photo-item {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(213, 188, 232, 0.2);
+    background: var(--bg-light);
+    }
+
+    .photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Featured video */
+    .video-section {
+      padding: 10px 0 100px;
+    }
+
+    .video-card {
+      max-width: 850px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(213, 188, 232, 0.2);
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #171020;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .video-info {
+      padding: 22px 25px;
+    }
+
+    .video-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .video-info p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid rgba(213, 188, 232, 0.12);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+      .header {
+        padding: 70px 15px 45px;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 150px;
+        gap: 10px;
+      }
+
+      .photo-item:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+
+      .video-info {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Back to portfolio -->
+  <div class="container">
+    <a href="index.html" class="back-link">← Back to Portfolio</a>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <p class="eyebrow">A LITTLE SOMETHING BEYOND ACADEMIA</p>
+    <h1>Dance</h1>
+  </header>
+
+  <main>
+
+    <!-- PHOTO GALLERY -->
+    <section class="photo-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Through the Lens</h2>
+        </div>
+
+        <div class="photo-grid">
+
+          <!-- SECOND ROW -->
+          <div class="photo-item">
+            <img src="assets/images/dance_snow_pic.jpeg" alt="Dance photograph 4">
+          </div>
+
+          <div class="photo-item">
+            <img src="assets/images/dance_attitude_street.png" alt="Dance photograph 5">
+          </div>
+
+          <div class="photo-item">
+            <img src="assets/images/dance_street_starwars.png" alt="Dance photograph 6">
+          </div>
+
+          <div class="photo-item">
+            <img src="assets/images/dance_pic.png" alt="Dance photograph 1">
+          </div>
+
+          <div class="photo-item">
+            <img src="assets/images/ballet_pic.png" alt="Dance photograph 2">
+          </div>
+
+          <div class="photo-item">
+            <img src="assets/images/dance_skirt.jpeg" alt="Dance photograph 3">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED VIDEO -->
+    <section class="video-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>A Moment in Motion</h2>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrapper">
+            <video controls playsinline preload="metadata">
+              <source src="assets/videos/Where_it_Begins_V3.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+          </div>
+
+          <div class="video-info">
+            <h3>Dance</h3>
+            <p>Unapologetic Series Volume I</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-bottom">
+      <p>© <span id="current-year"></span> Naadiyah Jagga, OpenAI. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
+
