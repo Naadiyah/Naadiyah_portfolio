@@ -226,32 +226,32 @@
       }
 
       .photo-grid {
+        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: auto;
+        grid-auto-rows: auto;
         gap: 10px;
       }
 
       .photo-item {
-        aspect-ratio: 1 / 1;
+        aspect-ratio: auto;
         width: 100%;
-        min-width: 0;
+        height: auto;
+        overflow: visible;
       }
 
       .photo-item img {
+        display: block;
         width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .photo-item:first-child {
-        grid-column: auto;
-        grid-row: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 10px;
       }
 
       .video-info {
         padding: 18px;
       }
     }
+
 
   </style>
 </head>
