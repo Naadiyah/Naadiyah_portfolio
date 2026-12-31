@@ -1411,6 +1411,10 @@ button {
     padding: 85px 0;
   }
 
+  .nav-social-icons {
+    margin-left: 0;
+  }
+
   .navbar {
     min-height: 70px;
   }
@@ -1613,16 +1617,35 @@ button {
 }
 
 @media (max-width: 768px) {
-  .hero-section,
+
   .about-section,
   .research-section,
   .publications-section,
   .cv-section,
   .beyond-section,
   .contact-section {
-    background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
+    background-position: center center;
+  }
+
+  /* The hero image is a separate child element */
+  .hero-background {
+    background-size: cover;
+    background-position: 58% center;
+  }
+
+  /* Fine-tune individual backgrounds if needed */
+  .about-section {
+    background-position: 55% center;
+  }
+
+  .research-section {
+    background-position: 60% center;
+  }
+
+  .beyond-section {
+    background-position: 60% center;
   }
 }
 
@@ -1652,7 +1675,8 @@ button {
   }
 
   .hero-content h1 {
-    font-size: 37px;
+    font-size: clamp(30px, 8.5vw, 36px);
+    letter-spacing: -1.2px;
   }
 
 }
