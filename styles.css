@@ -1624,7 +1624,7 @@ button {
   .cv-section,
   .beyond-section,
   .contact-section {
-    background-size: cover;
+    background-size: 100% auto;
     background-repeat: no-repeat;
     background-position: center center;
   }
