@@ -1541,9 +1541,21 @@ button {
       );
   }
 
+  .hero-content {
+    max-width: 100%;
+    margin-left: 0;
+    padding: 0;
+  }
+
   .hero-content h1 {
-    font-size: clamp(39px, 10vw, 55px);
-    letter-spacing: -2px;
+    font-size: clamp(34px, 9vw, 48px);
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    line-height: 1.8;
   }
 
   .hero-subtitle {
@@ -1598,6 +1610,20 @@ button {
     padding: 22px;
   }
 
+}
+
+@media (max-width: 768px) {
+  .hero-section,
+  .about-section,
+  .research-section,
+  .publications-section,
+  .cv-section,
+  .beyond-section,
+  .contact-section {
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
 }
 
 
